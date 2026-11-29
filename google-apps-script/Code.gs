@@ -26,9 +26,21 @@ function setupSheet() {
   return sheet.getName();
 }
 
+// Open the deployed /exec URL in a browser to confirm the web app can access
+// the configured spreadsheet. This does not submit a row.
+function doGet() {
+  try {
+    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+    return json_({ ok: true, spreadsheet: spreadsheet.getName(), sheet: SHEET_NAME });
+  } catch (error) {
+    console.error(error);
+    return json_({ ok: false, error: "The web app cannot access the configured spreadsheet." });
+  }
+}
+
 function doPost(e) {
   try {
-    const data = (e && e.parameter) || {};
+    const data = readFormData_(e);
     const name = clean_(data.name, 150);
     const email = clean_(data.email, 254);
     const details = clean_(data.details, 10000);
@@ -66,6 +78,23 @@ function doPost(e) {
     console.error(error);
     return json_({ ok: false, error: "The submission could not be saved." });
   }
+}
+
+function readFormData_(e) {
+  if (e && e.parameter && Object.keys(e.parameter).length) return e.parameter;
+  const body = e && e.postData && e.postData.contents;
+  if (!body) return {};
+  return body.split("&").reduce((data, pair) => {
+    const separator = pair.indexOf("=");
+    const key = separator < 0 ? pair : pair.slice(0, separator);
+    const value = separator < 0 ? "" : pair.slice(separator + 1);
+    try {
+      data[decodeURIComponent(key.replace(/\+/g, " "))] = decodeURIComponent(value.replace(/\+/g, " "));
+    } catch (error) {
+      // Ignore malformed fields; required-field validation will reject missing values.
+    }
+    return data;
+  }, {});
 }
 
 function clean_(value, maxLength) {

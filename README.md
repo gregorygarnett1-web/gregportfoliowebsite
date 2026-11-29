@@ -26,7 +26,7 @@ To send inquiries to Google Sheets, follow the setup below. The endpoint URL is 
 
 1. Create a Google Sheet for inquiries. Copy the ID from its URL: the text between `/d/` and `/edit`.
 2. In the sheet, open **Extensions → Apps Script**. Replace the editor contents with `google-apps-script/Code.gs`.
-3. In `Code.gs`, replace `PASTE_YOUR_GOOGLE_SHEET_ID_HERE` with the copied ID. Save the project.
+3. Confirm `SPREADSHEET_ID` in `Code.gs` matches the ID from your sheet URL. Save the project.
 4. In Apps Script, choose **Deploy → New deployment**, select the gear icon, and choose **Web app**.
 5. Set **Execute as** to **Me**. Set **Who has access** to **Anyone**, then select **Deploy** and authorize the script when Google prompts you.
 6. Copy the deployed web app URL ending in `/exec` (not the `/dev` test URL).
