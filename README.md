@@ -18,7 +18,7 @@ All page and asset links are relative or repository-base-aware, so the same file
 
 ## Contact form setup
 
-The form validates the required name, email, and project details fields accessibly. It posts inquiry data to the Google Apps Script URL in `assets/js/config.js`. The browser cannot confirm the Apps Script response because the cross-origin request uses `no-cors`; verify submissions in the spreadsheet.
+The form validates the required name, email, and project details fields accessibly. It posts inquiry data to the Google Apps Script URL in `assets/js/config.js`, mapping the website fields to `name`, `email`, `phone`, `subject`, and `message` expected by the Apps Script. Business, website, budget, and timeline details are included in the message. The browser cannot confirm the Apps Script response because the cross-origin request uses `no-cors`; verify submissions in the spreadsheet.
 
 To send inquiries to Google Sheets, follow the setup below. The endpoint URL is public browser-side configuration; do not put Google credentials or other secrets in this repository.
 

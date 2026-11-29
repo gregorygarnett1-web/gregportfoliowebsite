@@ -42,7 +42,22 @@
       const submit = form.querySelector('[type="submit"]');
       if (submit.disabled) return;
       submit.disabled = true; submit.textContent = "Sending…"; status.className="form-status"; status.textContent="Sending your inquiry…";
-      fetch(endpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+      const fields = new FormData(form);
+      const message = [
+        fields.get("details"),
+        fields.get("business") ? `Business: ${fields.get("business")}` : "",
+        fields.get("website") ? `Website: ${fields.get("website")}` : "",
+        fields.get("budget") ? `Budget: ${fields.get("budget")}` : "",
+        fields.get("timeline") ? `Timeline: ${fields.get("timeline")}` : ""
+      ].filter(Boolean).join("\n");
+      const payload = new URLSearchParams({
+        name: fields.get("name") || "",
+        email: fields.get("email") || "",
+        phone: fields.get("phone") || "",
+        subject: fields.get("service") || "Project inquiry",
+        message
+      });
+      fetch(endpoint, { method: "POST", mode: "no-cors", body: payload })
         .then(() => { status.className="form-status"; status.textContent="Your request was sent. This page cannot confirm that it was saved, so check the Google Sheet before trying again. Your entries are still here."; })
         .catch(() => { status.className="form-status"; status.textContent="Your inquiry could not be sent. Please try again later."; })
         .finally(() => { submit.disabled = false; submit.innerHTML = 'Review inquiry <span aria-hidden="true">↗</span>'; });
